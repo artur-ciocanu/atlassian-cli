@@ -1,0 +1,8 @@
+[tools]
+python = "3.13"
+uv = "latest"
+gitleaks = "8.30.0"
+
+[env]
+VIRTUAL_ENV = "{{config_root}}/.venv"
+PATH = "{{config_root}}/.venv/bin:{{env.PATH}}"

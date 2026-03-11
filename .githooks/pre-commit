@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+if ! command -v mise >/dev/null 2>&1; then
+  echo "pre-commit: mise is required to run gitleaks" >&2
+  exit 1
+fi
+
+echo "pre-commit: scanning staged changes with gitleaks"
+exec mise exec gitleaks -- gitleaks git --staged --redact --no-banner
