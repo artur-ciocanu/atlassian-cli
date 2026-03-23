@@ -14,7 +14,7 @@ from atlassian_cli.commands.jira import app as jira_app
 from atlassian_cli.types import OutputFormat
 
 app = typer.Typer(
-    name="atlassian-cli",
+    name="atlassian",
     help="CLI for self-hosted Atlassian Jira and Confluence",
     no_args_is_help=True,
 )
@@ -41,7 +41,7 @@ OutputOption = Annotated[
 def version_callback(value: bool) -> None:
     """Print version and exit."""
     if value:
-        console.print(f"atlassian-cli version {__version__}")
+        console.print(f"atlassian version {__version__}")
         raise typer.Exit()
 
 
