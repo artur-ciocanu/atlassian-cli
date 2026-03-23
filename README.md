@@ -1,6 +1,6 @@
 # atlassian-cli
 
-`atlassian-cli` is a Python command-line interface for self-hosted Atlassian Jira and Confluence instances.
+`atlassian-cli` is a Python package that installs the `atlassian` command-line interface for self-hosted Atlassian Jira and Confluence instances.
 
 It is built with Typer and Rich, uses `atlassian-python-api` under the hood, and is currently configured through environment variables only.
 
@@ -43,7 +43,7 @@ pip install -e .
 Run the CLI from the project with:
 
 ```bash
-uv run atlassian-cli --help
+uv run atlassian --help
 ```
 
 If your environment cannot resolve the console script reliably, the module form is equivalent:
@@ -68,56 +68,56 @@ Notes:
 - URLs are normalized to remove a trailing slash.
 - Jira and Confluence are optional independently.
 - Commands for a service fail when that service is not configured.
-- `atlassian-cli config check` reports whether each service is configured and reachable.
+- `atlassian config check` reports whether each service is configured and reachable.
 
 ## Command Map
 
 Top-level commands:
 
 ```bash
-atlassian-cli config
-atlassian-cli jira
-atlassian-cli confluence
+atlassian config
+atlassian jira
+atlassian confluence
 ```
 
 Jira:
 
 ```bash
-atlassian-cli jira project list
-atlassian-cli jira project get DEMO
+atlassian jira project list
+atlassian jira project get DEMO
 
-atlassian-cli jira issue get DEMO-123
-atlassian-cli jira issue create --project DEMO --type Task --summary "Example"
-atlassian-cli jira issue update DEMO-123 --summary "Updated summary"
-atlassian-cli jira issue transitions DEMO-123
-atlassian-cli jira issue transition DEMO-123 --status "In Progress"
+atlassian jira issue get DEMO-123
+atlassian jira issue create --project DEMO --type Task --summary "Example"
+atlassian jira issue update DEMO-123 --summary "Updated summary"
+atlassian jira issue transitions DEMO-123
+atlassian jira issue transition DEMO-123 --status "In Progress"
 
-atlassian-cli jira search jql 'project = DEMO ORDER BY created DESC'
-atlassian-cli jira search jql 'project = DEMO' --limit 50 --offset 50
-atlassian-cli jira search jql 'project = DEMO' --all
+atlassian jira search jql 'project = DEMO ORDER BY created DESC'
+atlassian jira search jql 'project = DEMO' --limit 50 --offset 50
+atlassian jira search jql 'project = DEMO' --all
 ```
 
 Confluence:
 
 ```bash
-atlassian-cli confluence space list
-atlassian-cli confluence space get DEMO
+atlassian confluence space list
+atlassian confluence space get DEMO
 
-atlassian-cli confluence page get DEMO "Home"
-atlassian-cli confluence page get-by-id 123456
-atlassian-cli confluence page create DEMO "New Page" --file page.html
-atlassian-cli confluence page update 123456 --file page.html --title "Renamed"
-atlassian-cli confluence page delete 123456 --force
+atlassian confluence page get DEMO "Home"
+atlassian confluence page get-by-id 123456
+atlassian confluence page create DEMO "New Page" --file page.html
+atlassian confluence page update 123456 --file page.html --title "Renamed"
+atlassian confluence page delete 123456 --force
 
-atlassian-cli confluence search cql 'type = page AND space = DEMO'
-atlassian-cli confluence search cql 'space = DEMO' --all
+atlassian confluence search cql 'type = page AND space = DEMO'
+atlassian confluence search cql 'space = DEMO' --all
 ```
 
 Configuration check:
 
 ```bash
-atlassian-cli config check
-atlassian-cli config check --output json
+atlassian config check
+atlassian config check --output json
 ```
 
 ## Input and Output Behavior
@@ -131,10 +131,10 @@ atlassian-cli config check --output json
 Examples:
 
 ```bash
-atlassian-cli jira project list --output json
-atlassian-cli jira issue get DEMO-123 --fields summary,status,assignee
-cat update.json | atlassian-cli jira issue update DEMO-123
-cat page.html | atlassian-cli confluence page create DEMO "Imported Page"
+atlassian jira project list --output json
+atlassian jira issue get DEMO-123 --fields summary,status,assignee
+cat update.json | atlassian jira issue update DEMO-123
+cat page.html | atlassian confluence page create DEMO "Imported Page"
 ```
 
 ## Development

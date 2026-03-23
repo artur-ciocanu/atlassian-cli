@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.scripts]
-atlassian-cli = "atlassian_cli.main:app"
+atlassian = "atlassian_cli.main:app"
 
 [build-system]
 requires = ["hatchling"]
